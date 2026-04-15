@@ -1,0 +1,70 @@
+﻿@model BancoSimples.Web.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5 fw-bold">BancoSimples</h1>
+    <p class="lead">Sistema bancário em ASP.NET Core MVC com Oracle e PL/SQL.</p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Clientes</h5>
+                <p class="display-6 fw-bold">@Model.TotalClientes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Contas</h5>
+                <p class="display-6 fw-bold">@Model.TotalContas</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Saldo Total</h5>
+                <p class="display-6 fw-bold">@Model.SaldoTotal.ToString("C")</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-body text-center">
+                <h5 class="card-title">Movimentações</h5>
+                <p class="display-6 fw-bold">@Model.TotalMovimentacoes</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">Cadastre e consulte os clientes do sistema.</p>
+                <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ver Clientes</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Contas</h5>
+                <p class="card-text">Abra contas e realize operações bancárias.</p>
+                <a asp-controller="Contas" asp-action="Index" class="btn btn-success">Ver Contas</a>
+            </div>
+        </div>
+    </div>
+</div>

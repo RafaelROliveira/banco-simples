@@ -1,0 +1,44 @@
+@model BancoSimples.Web.Models.EditarContaViewModel
+
+@{
+    ViewData["Title"] = "Editar Conta";
+}
+
+<h1 class="mb-4">Editar Conta</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="ClienteId" />
+
+            <div class="mb-3">
+                <label class="form-label">Cliente</label>
+                <input class="form-control" value="@Model.NomeCliente" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">CPF</label>
+                <input class="form-control" value="@Model.CpfCliente" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NumeroConta" class="form-label">Número da Conta</label>
+                <input asp-for="NumeroConta" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Saldo Atual</label>
+                <input class="form-control" value="@Model.Saldo.ToString("C")" disabled />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Data de Criação</label>
+                <input class="form-control" value="@Model.DataCriacao.ToString("dd/MM/yyyy HH:mm")" disabled />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>

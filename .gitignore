@@ -1,0 +1,40 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+
+# Node (caso use frontend depois)
+node_modules/
+
+# Arquivos temporários
+*.tmp
+*.temp
+
+# Configs locais
+appsettings.Development.json
+
+# Publicação
+publish/
+
+# Banco / arquivos locais
+*.db
+*.sqlite
+*.sqlite3

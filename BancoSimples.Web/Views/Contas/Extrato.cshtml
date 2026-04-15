@@ -1,0 +1,56 @@
+@model BancoSimples.Web.Models.ExtratoViewModel
+
+@{
+    ViewData["Title"] = "Extrato";
+}
+
+<h1 class="mb-4">Extrato da Conta</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Extrato" method="post" class="mb-4">
+            <div class="mb-3">
+                <label class="form-label">ID da Conta</label>
+                <input type="number" name="contaId" value="@Model.ContaId" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Buscar Extrato</button>
+            <a asp-action="Index" class="btn btn-secondary">Voltar para Contas</a>
+        </form>
+    </div>
+</div>
+
+@if (Model.Movimentacoes.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var mov in Model.Movimentacoes)
+                {
+                    <tr>
+                        <td>@mov.Id</td>
+                        <td>@mov.Tipo</td>
+                        <td>@mov.Valor.ToString("C")</td>
+                        <td>@mov.Descricao</td>
+                        <td>@mov.DataMovimentacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else if (Model.ContaId > 0)
+{
+    <div class="alert alert-warning">
+        Nenhuma movimentação encontrada para a conta informada.
+    </div>
+}

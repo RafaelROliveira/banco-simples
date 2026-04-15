@@ -1,0 +1,135 @@
+@model List<BancoSimples.Web.Models.ContaListagemViewModel>
+
+@{
+    ViewData["Title"] = "Contas";
+}
+
+<h1 class="mb-3">Contas</h1>
+
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["MensagemSucesso"]
+    </div>
+}
+
+@if (TempData["MensagemErro"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["MensagemErro"]
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">Abrir Nova Conta</a>
+    <a asp-action="Extrato" class="btn btn-outline-secondary">Consultar Extrato</a>
+</div>
+
+<div class="table-responsive mb-4">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID Conta</th>
+                <th>Cliente</th>
+                <th>CPF</th>
+                <th>Número da Conta</th>
+                <th>Saldo</th>
+                <th>Data de Criação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var conta in Model)
+            {
+                <tr>
+                    <td>@conta.Id</td>
+                    <td>@conta.NomeCliente</td>
+                    <td>@conta.CpfCliente</td>
+                    <td>@conta.NumeroConta</td>
+                    <td>@conta.Saldo.ToString("C")</td>
+                    <td>@conta.DataCriacao.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-action="Extrato" asp-route-contaId="@conta.Id" class="btn btn-sm btn-outline-primary">
+                            Extrato
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@conta.Id" class="btn btn-sm btn-warning">
+                            Editar
+                        </a>
+
+                        <form asp-action="Delete" method="post" style="display:inline;">
+                            <input type="hidden" name="id" value="@conta.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick="return confirm('Tem certeza que deseja excluir esta conta?');">
+                                Excluir
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h2 class="h4">Depósito</h2>
+        <form asp-action="Depositar" method="post">
+            <div class="mb-3">
+                <label class="form-label">Conta ID</label>
+                <input type="number" name="contaId" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Valor</label>
+                <input type="number" step="0.01" name="valor" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Descrição</label>
+                <input type="text" name="descricao" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-success">Depositar</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h2 class="h4">Saque</h2>
+        <form asp-action="Sacar" method="post">
+            <div class="mb-3">
+                <label class="form-label">Conta ID</label>
+                <input type="number" name="contaId" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Valor</label>
+                <input type="number" step="0.01" name="valor" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Descrição</label>
+                <input type="text" name="descricao" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-warning">Sacar</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-4 shadow-sm">
+    <div class="card-body">
+        <h2 class="h4">Transferência</h2>
+        <form asp-action="Transferir" method="post">
+            <div class="mb-3">
+                <label class="form-label">Conta Origem</label>
+                <input type="number" name="origemId" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Conta Destino</label>
+                <input type="number" name="destinoId" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Valor</label>
+                <input type="number" step="0.01" name="valor" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-danger">Transferir</button>
+        </form>
+    </div>
+</div>
